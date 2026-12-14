@@ -366,6 +366,8 @@ public class SSEClient {
                         return ResponseUtils.parseFeature(json.get("id").asText(), (ObjectNode) json.get("payload")).map(IzanamiEvent.FeatureUpdated::new);
                     case "FEATURE_STATES":
                         return Optional.of(new IzanamiEvent.FeatureStates(ResponseUtils.parseFeatureResponse(json.get("payload").toString()).value));
+                    case "ERROR":
+                        return Optional.of(new IzanamiEvent.EvaluationError(json.path("payload").asText()));
                     default:
                         return Optional.empty();
                 }

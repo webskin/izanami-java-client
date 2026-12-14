@@ -36,4 +36,15 @@ public interface IzanamiEvent {
             this.feature = feature;
         }
     }
+
+    /**
+     * Izanami failed to evaluate the whole subscription, for instance because one of its ids is unknown or unauthorized.
+     */
+    public static class EvaluationError implements IzanamiEvent {
+        public final String message;
+
+        public EvaluationError(String message) {
+            this.message = message;
+        }
+    }
 }
